@@ -24,7 +24,15 @@ public class KafkaAdminConfig {
         System.out.println("BOOTSTRAP (admin) = " + properties.getBootstrapServers());
         Map<String, Object> configs = new HashMap<>();
         configs.put(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, properties.getBootstrapServers());
-        return new KafkaAdmin(configs);
+        configs.put(AdminClientConfig.REQUEST_TIMEOUT_MS_CONFIG, 30000);
+        configs.put(AdminClientConfig.DEFAULT_API_TIMEOUT_MS_CONFIG, 60000);
+        configs.put(AdminClientConfig.CONNECTIONS_MAX_IDLE_MS_CONFIG, 60000);
+        configs.put(AdminClientConfig.RECONNECT_BACKOFF_MS_CONFIG, 1000);
+        configs.put(AdminClientConfig.RECONNECT_BACKOFF_MAX_MS_CONFIG, 10000);
+
+        KafkaAdmin admin = new KafkaAdmin(configs);
+        admin.setFatalIfBrokerNotAvailable(false);
+        return admin;
     }
 
     @Bean

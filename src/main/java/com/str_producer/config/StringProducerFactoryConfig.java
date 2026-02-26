@@ -25,6 +25,13 @@ public class StringProducerFactoryConfig {
         configs.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, properties.getBootstrapServers());
         configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         configs.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+        configs.put(ProducerConfig.ACKS_CONFIG, "all");
+        configs.put(ProducerConfig.RETRIES_CONFIG, 3);
+        configs.put(ProducerConfig.MAX_BLOCK_MS_CONFIG, 10000);
+        configs.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG, 30000);
+        configs.put(ProducerConfig.RECONNECT_BACKOFF_MS_CONFIG, 1000);
+        configs.put(ProducerConfig.RECONNECT_BACKOFF_MAX_MS_CONFIG, 10000);
+        configs.put(ProducerConfig.CONNECTIONS_MAX_IDLE_MS_CONFIG, 60000);
 
         return new DefaultKafkaProducerFactory<>(configs);
     }
