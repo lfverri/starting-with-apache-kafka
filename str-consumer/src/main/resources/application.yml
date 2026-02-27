@@ -1,0 +1,31 @@
+server:
+  port: 8100
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:29092
+    consumer:
+      bootstrap-servers: localhost:29092
+      retries: 3
+      acks: all
+      properties:
+        max.block.ms: 10000
+        request.timeout.ms: 30000
+    admin:
+      properties:
+        request.timeout.ms: 30000
+        connections.max.idle.ms: 60000
+    properties:
+      reconnect.backoff.ms: 1000
+      reconnect.backoff.max.ms: 10000
+      connection.max.idle.ms: 60000
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+
